@@ -1,0 +1,16 @@
+# Actrium Wiki
+
+Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
+
+这里集中整理 Actrium 技术方案与验证记录。当前收录的专题：
+
+## Capsule / 容器运行
+
+- [[Capsule 概览与术语|Capsule-Overview.zh]] — Capsule、Workload、Broker、Syd 策略和信任边界。
+- [[运行架构与通信|Capsule-Architecture.zh]] — Syd 原生测试、预期 OCI 路径及 gVisor 对照。
+- [[实验结论与选型|Capsule-Assessment.zh]] — 测试环境、结论、性能口径与未完成验收。
+- [[验收缺口与后续工作|Capsule-Open-Items.zh]] — 独立期限、材料绑定、生命周期、硬件与证据。
+- [[常见问题|Capsule-FAQ.zh]] — 本次会话中讨论的问题与答案。
+- [[报告与证据索引|Capsule-Evidence.zh]] — 原始方案和 R04–R07 报告。
+
+**当前状态：**Syd 在单任务、静态 PIE、Broker-only 等受测条件下具备技术可行性；最终 Capsule 安全目标、生产后端和 ActorAssurance 尚未验收。实验 Hyper 接入是测试支架。请按各报告的日期和范围解读。
