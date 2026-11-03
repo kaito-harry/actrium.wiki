@@ -4,6 +4,7 @@
 
 ## Capsule / 容器运行
 
+- [[审阅与验收依据|Capsule-Review-20261103.zh]]
 - [[概览与术语|Capsule-Overview.zh]]
 - [[运行架构与通信|Capsule-Architecture.zh]]
 - [[实验结论与选型|Capsule-Assessment.zh]]

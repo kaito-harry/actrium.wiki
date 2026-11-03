@@ -6,11 +6,11 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
 ## Capsule 与 Workload 有何区别？
 
-Workload 是业务程序；Capsule 是它的能力声明与受约束运行边界。Capsule 不是进程的同义词。Syd / gVisor 是实施隔离的候选引擎，Broker 是 Host 能力入口。
+Workload 是业务程序；Capsule 在本方案中指它的受约束执行封装，不等于某一份声明文件。Capsule 不是进程的同义词。Syd / gVisor 是实施隔离的候选引擎，Broker 是 Host 能力入口。
 
 ## Capsule 声明与 `.syd-3` 有何区别？
 
-前者表达引擎无关的契约；后者是面向 Syd 的具体规则。编译器结合声明和实例路径生成规则；Broker 另行检查 Host 调用权限。gVisor 使用 OCI 配置和 seccomp 等机制，不读取 `.syd-3`。
+前者是实验中的引擎无关请求与约束输入；后者是面向 Syd 的具体规则。两者均不等同于含 Host / 环境效果的有效能力声明或已签发的 Actor Grant。编译器结合声明和实例路径生成规则；Broker 另行检查 Host 调用权限。gVisor 使用 OCI 配置和 seccomp 等机制，不读取 `.syd-3`。
 
 ## Syd 怎样运行 Workload？
 
@@ -26,11 +26,11 @@ Workload 是业务程序；Capsule 是它的能力声明与受约束运行边界
 
 ## dm-verity / Force 是否需要 TEE？
 
-在信任内核、校验器和可信根哈希时，可以没有 TEE 地测试内容完整性。对不可信宿主的隔离与远端可信证明，需要适当的 TEE / CVM 和远程证明；TEE 不会自动证明后续加载的全部内容。
+在信任内核、校验器和可信根哈希时，可以没有 TEE 地测试内容完整性。防范不可信宿主的目标需要另选匹配的可信执行与证明方案；本方案考虑 TEE / CVM，但不能将任何 TEE 都视为充分条件。普通可信 OS Profile 的机制测试无需先具备 TEE。
 
 ## 当前主分支有 `capsule-engine` 吗？
 
-2026-11-03 检查远端 Actrium/actrium main 时没有该 feature。实验工作树中存在它，但实验 Hyper 接入不等于生产交付。主分支会变化，使用前需重新核对。
+2026-11-03 本次复核上游 Actrium/actrium 的 `746df044` 时，`actr-hyper/Cargo.toml` 没有该 feature；这是所检查包和版本的结论。实验工作树中存在它，但实验 Hyper 接入不等于生产交付。主分支会变化，使用前需重新核对。
 
 ## ELF 和静态 PIE 是什么？
 
@@ -42,7 +42,7 @@ Ubuntu HWE 是为 LTS 提供较新内核和驱动的硬件支持栈，不等于�
 
 ## 未声明的 HostCall 被拒绝是故障吗？
 
-不是。已测契约要求 Broker 同时核对声明与 Host 授权；未授权调用返回 PermissionDenied 且 Host 回调不执行，是预期通过。签名能力、过期和撤销仍需验收。详见 [[声明与 Broker 授权|Capsule-Policy-Broker.zh]]。
+不是。已测契约要求 Broker 同时核对声明与 Host 授权；未授权调用返回 PermissionDenied 且 Host 回调不执行，是预期通过。Actor Grant 的签名、状态绑定、过期和撤销仍需验收。详见 [[声明与 Broker 授权|Capsule-Policy-Broker.zh]]。
 
 ## 控制方崩溃后怎样独立收口？
 

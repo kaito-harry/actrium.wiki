@@ -29,7 +29,19 @@ git clone https://github.com/kaito-harry/actrium.wiki.git
 
 本机原实验工作树：`/Users/kaito/Project/Actrium/actrium-capsule-syd`；例如 `docs/architecture/native-capsule-syd.md` 和 `crates/actr-hyper/tests/oci_validation/`。这些是特定机器上的路径，不是本 Wiki 的持久依赖，也不是 actrium main 已含这些实现的证明。此前更完整的 OCI 证据包保存在工作机器下载目录；具体路径以该机器为准。
 
-规范与设计：原始方案引用 FR-SEC-029、AC-032、03-protocol.zh.md；是否达到 CONTROLLED 由相应规范和有权验证者依据真实证据判断。
+## 规范基准与当前用语
+
+本次审阅采用上游 `Actrium/actrium` 的固定提交 `746df044c1b0eae419161d25e9e8a59c364ddf9b`：
+
+- [02-model.zh.md](https://github.com/Actrium/actrium/blob/746df044c1b0eae419161d25e9e8a59c364ddf9b/docs/architecture/security/actrium/02-model.zh.md)：有效声明、Actor Grant、ActorStateDigest、Transfer / Retain 与评定语义。
+- [03-protocol.zh.md](https://github.com/Actrium/actrium/blob/746df044c1b0eae419161d25e9e8a59c364ddf9b/docs/architecture/security/actrium/03-protocol.zh.md)：状态、授权、通道、期限与证据；成熟度为 Specified，不代表全部已实现。
+- [05-assurance.zh.md](https://github.com/Actrium/actrium/blob/746df044c1b0eae419161d25e9e8a59c364ddf9b/docs/architecture/security/actrium/05-assurance.zh.md)：验证与工程落地要求。
+
+原方案中的 FR-SEC-029 / AC-032 作为历史追溯保留，不据此宣称当前主分支已含同名生产实现。当前用语为 ActorStateDigest / Actor Grant；历史报告保留当时措辞。Wiki 的方案建议与实验小协议不修改上游规范。
+
+审阅时私有 fork `kaito-harry/actrium` 的 main 为 `d2faf6f71a4048154452fb5bdb82d96bf217d13c`，并非上述上游提交。Wiki 更新没有同步或修改任一代码分支。
+
+原始 R04–R07 页面保留历史文本与数字，其中部分附件相对链接来自旧 Site；在本 Wiki 获取附件请按上面的 `evidence/` 克隆说明，或使用 Site 的证据入口。
 
 ## 更新纪律
 

@@ -14,4 +14,4 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
 同时存在两个不同的风险层次：控制方崩溃后的独立期限和回收是本轮两套测试支架的共同缺口；`syd-oci exec` 重读可变 bundle 是受测 Syd OCI 路径的具体行为。现有证据未证明 guest 逃逸，也不能据此判定完整安全目标已经满足。
 
-**当前路线判断：**继续以 Syd 做有条件的工程验证，gVisor 保留为独立评估的标准备选；优先级应由目标工作负载、隔离深度和后续证据决定。没有批准生产默认后端。[站点当前验收判断](https://actrium-capsule-guide-20261101.a0983765147.chatgpt.site/#assessment)
+**研发判断（不是批准）：** Syd 可继续验证，gVisor 也应独立评估；现有性能和正负探针不足以量化抗逃逸能力、生产成本或确定默认后端。优先级应由目标工作负载、信任模型和后续证据决定。没有批准生产默认后端。[站点当前验收判断](https://actrium-capsule-guide-20261101.a0983765147.chatgpt.site/#assessment)

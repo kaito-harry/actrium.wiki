@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "review_date": "2026-11-03",
+  "wiki_base_commit": "731b9170fd3d0601b838beab486702968c448968",
+  "upstream_repo": "Actrium/actrium",
+  "upstream_main_checked": "746df044c1b0eae419161d25e9e8a59c364ddf9b",
+  "fork_repo": "kaito-harry/actrium",
+  "fork_main_checked": "d2faf6f71a4048154452fb5bdb82d96bf217d13c",
+  "scope": "Documentation review; no runtime tests executed; archived experiment reports and evidence packages unchanged",
+  "reference_sha256": {
+    "Cargo.toml": "2f1a7111ad3dffe8314199508d9074513b663a456c9a504dfa16909154e0b5ee",
+    "03-protocol.zh.md": "4e6c4b245cead6add35ad18dcbd4f562a23a6e5905e29b162d35a87a0d62c9b6",
+    "02-model.zh.md": "963a17184b52726586e332d141c7c8ee96bdb09ddc64581e833654a8067b1827",
+    "05-assurance.zh.md": "8133af8fa6dd8f193671ce3a968119ffcedcebf74f40db28da97b9bbb73b8de3"
+  }
+}

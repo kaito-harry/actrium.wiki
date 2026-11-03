@@ -6,6 +6,8 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
 ## Capsule / 容器运行
 
+这是候选容器 Profile 的研究文档，不是 actr 已发布的容器后端规范。区分 **方案 / 实测 / 未验收**；当前规范使用 ActorStateDigest 和 Actor Grant。[[本次审阅与依据|Capsule-Review-20261103.zh]]。
+
 - [[Capsule 概览与术语|Capsule-Overview.zh]] — Capsule、Workload、Broker、Syd 策略和信任边界。
 - [[运行架构与通信|Capsule-Architecture.zh]] — Syd 原生测试、预期 OCI 路径及 gVisor 对照。
 - [[实验结论与选型|Capsule-Assessment.zh]] — 测试环境、结论、性能口径与未完成验收。
