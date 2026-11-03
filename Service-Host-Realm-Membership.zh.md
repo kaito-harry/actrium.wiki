@@ -10,14 +10,24 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
 管理员与 Service Host 是两个独立客户端。本例不为 Service Host 新建一个成员，而是让 owner 管理客户端创建指向同一 owner member 的“添加客户端”邀请：
 
-```text
-owner 管理客户端
-→ 创建指向 owner member_id 的添加客户端邀请
-→ 安全交付给 Service Host
-→ Service Host 生成独立 C_S
-→ 使用 C_S 签名 join
-→ Membership 原子消费邀请并登记 C_S 公钥
+```mermaid
+sequenceDiagram
+    autonumber
+    participant O as owner 管理客户端
+    participant H as Service Host
+    participant M as Membership
+
+    O->>M: create_invite，指向 owner member_id
+    M-->>O: 同一 owner 的添加客户端邀请
+    O-->>H: 安全交付邀请
+    H->>H: 生成并保存独立 C_S
+    H->>M: join，提交邀请与 C_S 公钥，由 C_S 签名
+    M->>M: 验证持有证明，原子消费邀请并登记公钥
+    M-->>H: 同一 member_id，独立 key_id，role=owner
+    Note over H,M: Realm membership 已登记，但尚未取得 Service Actor credential
 ```
+
+图中最重要的结果是 **member 相同、客户端 key 不同**。最后一个 Note 也划出了本页边界：join 完成只表示 Host 已登记为 Realm 客户端，不代表 Notes Service 已注册或已获得 credential。
 
 join 成功后，Service Host 得到：
 

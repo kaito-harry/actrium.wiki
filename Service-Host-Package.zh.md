@@ -15,14 +15,31 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 - Actrium 扩展声明前台入口、能力、组件、Workspace 和兼容范围；
 - Front Host 与 Keel Host 随 Actrium 客户端发布，不由 Publisher 在包中替换。
 
-```text
-Notes Program Release
-├── Primary Service workload → Service Host 加载
-├── Keel Guest               → 手机 Actrium Host 加载
-├── Front–Service contract   → 双方进行兼容性协商
-├── capability / Workspace 声明
-└── 图标、资源与兼容范围声明
+```mermaid
+flowchart TB
+    R["Notes Program Release<br/>coordinate + 固定 package digest"]
+    SW["Primary Service workload"]
+    G["Keel Guest"]
+    C["Front–Service contract"]
+    D["capability / Workspace / 兼容性声明"]
+    SH["Service Host"]
+    MH["手机 Actrium Host"]
+    FH["Actrium 固定 Front / Keel Host<br/>不来自 Publisher 包"]
+
+    R --> SW
+    R --> G
+    R --> C
+    R --> D
+    SH -->|"验证后加载并运行"| SW
+    MH -->|"验证后加载"| G
+    C -->|"约束服务接口"| SH
+    C -->|"约束前台调用"| MH
+    D -->|"声明运行需求"| SH
+    D -->|"声明前台需求"| MH
+    FH -->|"随 Actrium 客户端提供"| MH
 ```
+
+这张图的重点是：**一个发布包有两个消费方，但没有两个可替换的 Host。** Service Host 只加载 Service workload，手机只加载 Keel Guest；Front / Keel Host 始终由 Actrium 提供。
 
 | 使用方 | 从包中取得什么 | 不取得什么 |
 | --- | --- | --- |
@@ -35,17 +52,26 @@ Notes Program Release
 
 Service Host 在把代码交给运行时之前，需要完成目标验证链：
 
-```text
-Realm Profile 中的 package.href / sha256 / type
-→ HTTPS 下载与大小限制
-→ 完整包 SHA-256
-→ Publisher Profile 的域名、有效期与 P0 签名
-→ manifest 的 P1 key 与签名
-→ ZIP 结构限制
-→ manifest 身份与 package.type
-→ workload、contract、资源 hash 与 ABI/策略检查
-→ 已验证包或 content-addressed cache
+```mermaid
+flowchart TD
+    A["Realm Profile<br/>package.href / sha256 / type"] --> B["HTTPS 下载<br/>大小与超时限制"]
+    B --> C["校验完整包 SHA-256"]
+    C --> D["验证 Publisher Profile<br/>域名、有效期与 P0 签名"]
+    D --> E["验证 manifest 的 P1 key 与签名"]
+    E --> F["检查 ZIP 结构与资源限制"]
+    F --> G["检查 manifest 身份 = package.type"]
+    G --> H["检查 workload、contract、资源 hash<br/>ABI、imports 与平台策略"]
+    H --> I["已验证包<br/>或 content-addressed cache"]
+
+    C -. "任一步失败" .-> X["停止<br/>不交给 Service runtime"]
+    D -. "任一步失败" .-> X
+    E -. "任一步失败" .-> X
+    F -. "任一步失败" .-> X
+    G -. "任一步失败" .-> X
+    H -. "任一步失败" .-> X
 ```
+
+这张图按信任检查顺序阅读：**先确认包字节没被替换，再确认 Publisher 与签名可信，最后确认包内容和运行策略适合当前 Host。** 失败出口统一指向“停止”，不是带着部分验证结果继续启动。
 
 任何一步失败，都不应把部分内容交给 Service runtime。
 

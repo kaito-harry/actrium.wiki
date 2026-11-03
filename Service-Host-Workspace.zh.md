@@ -23,6 +23,26 @@ Workspace 不是简单的文件目录，而是由 Host 托管的 capability。Wo
 
 Guest 最多看到业务需要的 display name 和 access mode，不应获得原始绝对路径、云盘 token、加密 key 或安全作用域凭据。
 
+```mermaid
+flowchart LR
+    F["Front / Keel Guest"]
+    S["Notes Service Actor"]
+    B["Service Host Broker"]
+    W["Workspace capability<br/>WorkspaceBinding + lease"]
+    D["按 ActorId 隔离的实例存储"]
+    N["声明的 Actor / HTTPS 能力"]
+    R["secret reference / resource limit<br/>snapshot / restore"]
+
+    F -->|"PrimaryService.call / tell"| S
+    S -->|"受控 capability 调用"| B
+    B --> W
+    B --> D
+    B --> N
+    B --> R
+```
+
+这张图刻意**没有 Front 直接连接 Broker 或 Workspace 的边**。Front 只能通过 Primary Service 表达业务意图；Service 再经 Broker 使用被授权的 Workspace、存储和网络能力。路径、token 与锁留在 Host / Service 边界内。
+
 ## 5.2 Service Host Broker 提供什么
 
 第三方 Service workload 不能直接获得宿主全部能力。Service Host Broker 只提供受控子集，例如：

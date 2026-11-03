@@ -12,29 +12,35 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
 ## 1.1 部署图
 
-```text
-dev.xxx.dev
-Publisher
-发布 Publisher Profile 和 Notes Program Release
-                         │
-                         │ Service workload、Keel Guest、contract
-                         ▼
-┌─────────────────────────────────────────────────────┐
-│                notes@askaway.chat                   │
-│              一个 Notes 应用实例 / Realm             │
-│                                                     │
-│  dev Service Host              手机 Actrium Host     │
-│  ┌──────────────────┐          ┌──────────────────┐ │
-│  │ Notes Service    │◄────────►│ Notes Front      │ │
-│  │ Service Actor    │  会话    │ Keel Guest       │ │
-│  │ Workspace 能力   │          │ 用户界面         │ │
-│  └──────────────────┘          └──────────────────┘ │
-└─────────────────────────────────────────────────────┘
-                         ▲
-                         │ Issuer、Membership、信令、STUN/TURN
-                         │
-              askaway.chat Realm Infra Provider
+```mermaid
+flowchart LR
+    P["Publisher<br/>dev.xxx.dev"]
+    R["Notes Program Release"]
+
+    subgraph Realm["Realm：notes@askaway.chat"]
+        SH["Service Host<br/>dev 管理的 Actr Host"]
+        S["Notes Service<br/>Service Actor"]
+        W["Workspace capability"]
+        MH["手机 Actrium Host"]
+        F["Notes Front<br/>Keel Guest"]
+
+        SH -->|"运行"| S
+        S -->|"持有"| W
+        MH -->|"运行"| F
+        F <-->|"Front–Service 会话"| S
+    end
+
+    I["Realm Infra Provider<br/>askaway.chat"]
+
+    P -->|"发布"| R
+    R -->|"Service workload / contract"| SH
+    R -->|"Keel Guest / contract"| MH
+    I -->|"Issuer / Membership"| SH
+    I -->|"信令 / STUN / TURN"| S
+    I -->|"Realm Profile / Membership"| MH
 ```
+
+读图时先看三条边界：**Publisher 在 Realm 外提供代码；Provider 在 Realm 外提供基础设施；Service Host 与手机 Host 在 Realm 内分别运行 Service 和 Front。** Workspace 只连在 Service 一侧，Front 与 Service 之间是会话，不是 Front 直接持有 Workspace。
 
 这张图表达的是部署关系，不是网络调用顺序：
 

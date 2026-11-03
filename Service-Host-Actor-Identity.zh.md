@@ -15,13 +15,27 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
 Issuer 验证后签发 ActorId 和短期 Actor credential。目标设计还要求 Host 创建或读取 A_S，并把 Actor 长期公钥、ActorId、credential 和私钥持有证明绑定起来。
 
-```text
-C_S client proof + 已签名的包材料
-→ Issuer 检查 membership、owner、类型和包来源
-→ 分配或 reclaim ActorId
-→ 签发短期 Actor credential
-→ Host 持久化 Actor 身份与续期状态
+```mermaid
+flowchart LR
+    CS["C_S<br/>Realm 客户端 key"]
+    P["已签名包材料<br/>manifest + P1 签名"]
+    AS["A_S<br/>Actor 长期 key（目标设计）"]
+    I["Issuer"]
+    ID["ActorId<br/>+ 短期 Actor credential"]
+    S["Notes Service Actor"]
+    H["Service Host<br/>持久化身份与续期状态"]
+
+    CS -->|"client proof<br/>注册 / 重签 / 续期授权"| I
+    P -->|"包来源证明"| I
+    I -->|"分配或 reclaim ActorId，签发 credential"| ID
+    AS -->|"长期公钥绑定与持有证明<br/>目标设计"| ID
+    ID -->|"标识"| S
+    H -->|"保存"| CS
+    H -->|"保存"| AS
+    H -->|"保存身份与续期状态"| ID
 ```
+
+读图时要分开两条链：**C_S 与包材料进入 Issuer，解决“是否允许注册以及代码来自哪里”；A_S 与 ActorId 进入长期身份链，解决“以后还是不是同一个 Service 实例”。** 图中 A_S 的绑定明确标为目标设计，不代表现有 wire 已完成。
 
 ## 4.2 C_S 与 A_S 不识别同一个对象
 

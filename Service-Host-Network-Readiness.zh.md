@@ -32,14 +32,21 @@ online / offline 描述的是当前 reachability，不是 Service 是否还存�
 
 ## 7.3 从加入到 Ready 是多个独立阶段
 
-```text
-membership joined
-≠ Actor credential issued
-≠ signaling connected
-≠ Service on_start 已完成
-≠ Workspace lease 与必要 capability 已就绪
-≠ 应用 Ready
+```mermaid
+flowchart LR
+    A["membership joined"] --> B["Actor credential issued"]
+    B --> C["signaling connected<br/>网络 presence"]
+    C --> D["Service on_start 完成"]
+    D --> E["Workspace lease<br/>必要 capability 就绪"]
+    E --> F["应用 Ready"]
+    F --> G["Front Attach<br/>业务授权"]
+
+    C -. "只证明网络在线" .-> P["presence<br/>不是 Ready"]
+    D -. "初始化失败" .-> X["failed / not-ready"]
+    E -. "资源未就绪" .-> X
 ```
+
+这张图故意把 **presence 放在 Ready 之前，而不是画成同一个状态**。它表达目标上的就绪门槛：初始化或 Workspace 未就绪时，即使信令在线，也必须停留在 failed / not-ready，不能让 Front 把在线记录解释为应用可用。
 
 信令在线只表示网络 presence。目标设计要求 Host 在包、身份、存储、Workspace、broker 和业务初始化完成之后，再对外宣称应用可用；仅有 presence 不足以让 Front 展示 Ready。
 

@@ -10,15 +10,20 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
 product v1 的 CreationIntent 可以按本专题的概念顺序理解为：
 
-```text
-PackageVerified
-→ UserApproved / Realm 准备完成
-→ IdentityAllocated
-→ StorageCommitted / WorkspaceBinding
-→ ServiceStarted
-→ 网络接入
-→ FrontAttached / Completed
+```mermaid
+flowchart LR
+    A["PackageVerified"] --> B["UserApproved<br/>Realm 准备完成"]
+    B --> C["IdentityAllocated"]
+    C --> D["StorageCommitted<br/>WorkspaceBinding"]
+    D --> E["ServiceStarted"]
+    E --> F["网络接入"]
+    F --> G["FrontAttached<br/>Completed"]
+
+    C -. "身份已签发后失败<br/>保留恢复记录或 tombstone" .-> R["可重入恢复"]
+    D -. "UI 崩溃<br/>不重复创建 Service" .-> R
 ```
+
+这张图表达的是**创建事务的提交顺序，而不只是进程启动顺序**。`ServiceStarted` 之前已经完成包验证、身份分配和存储提交；后面的 URI / Front 阶段失败，也不能回头创建一个全新的 Service。
 
 每个阶段都应可重入：
 
@@ -32,12 +37,32 @@ PackageVerified
 
 ## 6.2 生命周期独立于 Tab / Front
 
-```text
-Creating → Stopped → Starting → Running ↔ Suspended
-Stopped / Running → Migrating
-Running → Stopping → Stopped
-Stopped → Trashed → Deleting → Deleted
+```mermaid
+stateDiagram-v2
+    [*] --> Creating
+    Creating --> Stopped: identity + storage committed
+    Stopped --> Starting
+    Starting --> Running
+    Starting --> Stopped: start failed
+    Running --> Suspended
+    Suspended --> Running
+    Running --> Stopping
+    Suspended --> Stopping
+    Stopping --> Stopped
+    Stopped --> Migrating
+    Running --> Migrating: quiesce
+    Migrating --> Stopped
+    Stopped --> Archived
+    Archived --> Stopped: restore
+    Stopped --> Trashed
+    Archived --> Trashed
+    Trashed --> Stopped: restore
+    Trashed --> Deleting: purge
+    Deleting --> Deleted
+    Deleted --> [*]
 ```
+
+读图时重点看两条保留线：**Stopped 保留 ActorId、WorkspaceBinding 和 store；Trashed 也保留可恢复身份。** 只有进入 Deleted 才是不承诺恢复的终态，而 Workspace 默认仍不随 Service 删除。
 
 需要保持以下语义：
 
