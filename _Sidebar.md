@@ -20,3 +20,4 @@
 ## Realm / 身份与发布
 
 - [[Publisher 到手机加入 Realm|Realm-Publisher-To-Membership.zh]]
+- [[Service Host 角色与运行职责|Service-Host.zh]]

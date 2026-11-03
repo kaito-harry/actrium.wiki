@@ -23,5 +23,6 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 ## Realm / 身份与发布
 
 - [[从 Publisher 注册到手机加入 Realm：完整时序|Realm-Publisher-To-Membership.zh]] — Publisher 注册、Realm 创建、owner 与 Service 加入、普通用户邀请的目标时序与密钥边界。
+- [[Service Host：角色、身份与运行职责|Service-Host.zh]] — 按理解顺序展开部署角色、包验证、C_S / A_S、Workspace、创建生命周期，以及 presence 与应用 Ready 的边界。
 
 **Capsule 当前状态：** Syd 在单任务、静态 PIE、Broker-only 等受测条件下具备技术可行性；最终 Capsule 安全目标、生产后端和 ActorAssurance 尚未验收。实验 Hyper 接入是测试支架。请按各报告的日期和范围解读。
