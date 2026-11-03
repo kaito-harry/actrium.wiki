@@ -18,6 +18,7 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 - [[TEE、TCB 与执行绑定|Capsule-TEE-TCB.zh]]
 - [[路线重评条件|Capsule-Decision-Gates.zh]]
 - [[报告与证据索引|Capsule-Evidence.zh]] — 原始方案和 R04–R07 报告。
+- [[调研总结|Capsule-Research-Summary.zh]] — 阶段结论、实测边界与后续验收顺序。
 
 ## Realm / 身份与发布
 
