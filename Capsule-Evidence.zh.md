@@ -46,7 +46,7 @@ git clone https://github.com/kaito-harry/actrium.wiki.git
 
 原方案中的 FR-SEC-029 / AC-032 作为历史追溯保留，不据此宣称当前主分支已含同名生产实现。当前用语为 ActorStateDigest / Actor Grant；历史报告保留当时措辞。Wiki 的方案建议与实验小协议不修改上游规范。
 
-审阅时私有 fork `kaito-harry/actrium` 的 main 为 `d2faf6f71a4048154452fb5bdb82d96bf217d13c`，并非上述上游提交。Wiki 更新没有同步或修改任一代码分支。
+审阅时私有 fork `kaito-harry/actrium` 的 main 为 `d2faf6f71a4048154452fb5bdb82d96bf217d13c`，并非上述上游提交。该次规范审阅未同步或修改任何代码分支；其后新增的实验参考分支见上方。
 
 原始 R04–R07 页面保留历史文本与数字，其中部分附件相对链接来自旧 Site；在本 Wiki 获取附件请按上面的 `evidence/` 克隆说明，或使用 Site 的证据入口。
 
