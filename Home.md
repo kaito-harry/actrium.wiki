@@ -13,4 +13,4 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 - [[常见问题|Capsule-FAQ.zh]] — 本次会话中讨论的问题与答案。
 - [[报告与证据索引|Capsule-Evidence.zh]] — 原始方案和 R04–R07 报告。
 
-**当前状态：**Syd 在单任务、静态 PIE、Broker-only 等受测条件下具备技术可行性；最终 Capsule 安全目标、生产后端和 ActorAssurance 尚未验收。实验 Hyper 接入是测试支架。请按各报告的日期和范围解读。
+**当前状态：** Syd 在单任务、静态 PIE、Broker-only 等受测条件下具备技术可行性；最终 Capsule 安全目标、生产后端和 ActorAssurance 尚未验收。实验 Hyper 接入是测试支架。请按各报告的日期和范围解读。

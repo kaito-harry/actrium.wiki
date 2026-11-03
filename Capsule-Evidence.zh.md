@@ -1,0 +1,31 @@
+# Capsule 报告与证据索引
+
+Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
+
+## 本 Wiki 保存的记录
+
+- [[原始技术方案（2026-10-30，历史快照）|Capsule-Original-Plan.zh]]：原始目标、P0–P4、杀伤线。文中早期判断有历史语境，须结合后续报告。
+- [[R04 同契约、故障与性能|Capsule-R04-Validation.zh]]：Syd / gVisor 的有限对照、控制方失效与性能口径。
+- [[R05 OCI、生命周期与 Netlink|Capsule-R05-Validation.zh]]：153 条检查、失败项、策略快照与 exec 的区别。
+- [[R06 同等资源限额|Capsule-R06-Validation.zh]]：CPU、内存、任务数与邻居实例短时对照。
+- [[R07 软件补测及完整性|Capsule-R07-Validation.zh]]：软件 RDMA、vsock、rootless、动态程序、有限耐久、异常输入，以及 dm-verity / Force。
+
+报告按当时版本原文归档，早期未测项可能在后续轮次已有补测；不要把不同轮次的检查计数直接相加。
+
+## 原始数据与代码
+
+R04–R07 原始证据包也随本 Wiki 的独立 Git 仓库保存于 `evidence/`，文件校验值见 `evidence/SHA256SUMS`。这些是历史测试材料，包含脚本、日志和环境相关路径；通过克隆 Wiki 仓库可取得文件：
+
+```sh
+git clone https://github.com/kaito-harry/actrium.wiki.git
+```
+
+[Site 的证据入口](https://actrium-capsule-guide-20261101.a0983765147.chatgpt.site/#sources) 提供 R04–R07 的结构化数据、测试脚本和证据包，访问受该 Site 的访问权限控制，可能与本 Wiki 不同。
+
+本机原实验工作树：`/Users/kaito/Project/Actrium/actrium-capsule-syd`；例如 `docs/architecture/native-capsule-syd.md` 和 `crates/actr-hyper/tests/oci_validation/`。这些是特定机器上的路径，不是本 Wiki 的持久依赖，也不是 actrium main 已含这些实现的证明。此前更完整的 OCI 证据包保存在工作机器下载目录；具体路径以该机器为准。
+
+规范与设计：原始方案引用 FR-SEC-029、AC-032、03-protocol.zh.md；是否达到 CONTROLLED 由相应规范和有权验证者依据真实证据判断。
+
+## 更新纪律
+
+记录测试时间、运行时/内核版本、命令或工件、正负控制、未满足项和环境边界。不要用更宽松诊断配置的成功替代严格 Capsule 契约结果。主会话和 side chat 不会自动同步到 Wiki，应将确认过的结论及来源补充到对应主题页。

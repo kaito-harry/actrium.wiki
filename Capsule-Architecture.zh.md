@@ -1,0 +1,42 @@
+# Capsule 运行架构与通信
+
+Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
+
+## Syd 的预期 OCI 路径
+
+```mermaid
+flowchart LR
+    H["Hyper：校验、调度、Broker"] -->|"准备 OCI bundle 与策略注解"| O["syd-oci：create / start"]
+    O --> S["Syd 监督进程"]
+    S -->|"启动并施加隔离"| W["Capsule Workload"]
+    H <-->|"Unix socket：RPC / HostCall"| W
+```
+
+预期由启动器校验镜像和声明，准备 rootfs / OCI `config.json`，编译 `.syd-3` 策略，并将策略内容写入 `org.exherbo.syd.config` 注解，再调用 `syd-oci create/start`。宿主默认配置可能影响 Syd 配置选择，必须验证实际生效策略和固定信任材料。图是目标关系，生产 Hyper OCI 后端尚未验收。
+
+之前同契约试验直接调用 `syd -P policy.syd-3 -- workload`，属于原生测试路径；OCI 补测使用测试启动器和 `syd-oci`，不应把两者混成已经交付的生产实现。
+
+## Workload 与 Broker
+
+1. 启动器准备实例专用 Unix socket 和策略；Workload 只能连接被允许的 Broker 地址。
+2. Workload 连接 Broker，测试使用实例 nonce，并核对适用的对端进程归属。
+3. Broker 发送 Actor 请求；Workload 回复。需要 Host 能力时，Workload 发起 HostCall，Broker 逐请求检查声明与 Host 授权，再调用 Host 服务。
+4. Syd 约束操作，不承担业务消息转发；Workload 需实现 Capsule 通信协议。
+
+Broker 是职责，不等于固定线程。原生实验代码在实验 Hyper 进程内使用 Tokio 异步 socket 处理逻辑，没有要求每个 Broker 对应专用线程。OCI 链路测试使用独立测试程序中的 Broker。最终生产进程边界、身份、撤销和故障处理尚待设计与验收。
+
+## gVisor 对照
+
+```mermaid
+flowchart LR
+    H["测试适配器 / 预期 Hyper"] -->|"OCI 配置"| R["runsc"]
+    R --> S["Sentry：应用内核"]
+    R --> G["Gofer：受控宿主访问"]
+    S --> W["Capsule Workload"]
+    H <-->|"RPC / HostCall 逻辑通路"| W
+    G -.->|"参与宿主 Unix 连接"| H
+```
+
+同契约实验显式启用 OCI seccomp、`network=none` 和指定 Broker socket。宿主端 peer credentials 识别到 Gofer；测试核对 Gofer 进程归属和实例 nonce，不把 Gofer PID 直接当作 guest PID。业务逻辑通路图不描述每次读写的内部数据复制路径。gVisor 后端只是测试适配器，未完成生产集成。
+
+[[测试结论|Capsule-Assessment.zh]] · [[验收缺口|Capsule-Open-Items.zh]]
