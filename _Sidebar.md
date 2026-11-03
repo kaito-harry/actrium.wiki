@@ -20,4 +20,11 @@
 ## Realm / 身份与发布
 
 - [[Publisher 到手机加入 Realm|Realm-Publisher-To-Membership.zh]]
-- [[Service Host 角色与运行职责|Service-Host.zh]]
+- [[Service Host 导览|Service-Host.zh]]
+  - [[1. 角色与部署|Service-Host-Deployment.zh]]
+  - [[2. Program Release 与包验证|Service-Host-Package.zh]]
+  - [[3. Realm membership 与 C_S|Service-Host-Realm-Membership.zh]]
+  - [[4. 持久 Actor 身份与 A_S|Service-Host-Actor-Identity.zh]]
+  - [[5. Workspace 与 Service Host Broker|Service-Host-Workspace.zh]]
+  - [[6. Service 创建事务与生命周期|Service-Host-Lifecycle.zh]]
+  - [[7. 信令、连接恢复与应用 Ready|Service-Host-Network-Readiness.zh]]

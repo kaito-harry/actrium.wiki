@@ -23,6 +23,13 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 ## Realm / 身份与发布
 
 - [[从 Publisher 注册到手机加入 Realm：完整时序|Realm-Publisher-To-Membership.zh]] — Publisher 注册、Realm 创建、owner 与 Service 加入、普通用户邀请的目标时序与密钥边界。
-- [[Service Host：角色、身份与运行职责|Service-Host.zh]] — 按理解顺序展开部署角色、包验证、C_S / A_S、Workspace、创建生命周期，以及 presence 与应用 Ready 的边界。
+- [[Service Host：角色、身份与运行职责|Service-Host.zh]] — 七篇专题的导览，按理解顺序展开 Service Host 的职责与边界。
+  - [[1. 角色与部署|Service-Host-Deployment.zh]]
+  - [[2. Program Release 与包验证|Service-Host-Package.zh]]
+  - [[3. Realm membership 与 C_S|Service-Host-Realm-Membership.zh]]
+  - [[4. 持久 Actor 身份与 A_S|Service-Host-Actor-Identity.zh]]
+  - [[5. Workspace 与 Service Host Broker|Service-Host-Workspace.zh]]
+  - [[6. Service 创建事务与生命周期|Service-Host-Lifecycle.zh]]
+  - [[7. 信令、连接恢复与应用 Ready|Service-Host-Network-Readiness.zh]]
 
 **Capsule 当前状态：** Syd 在单任务、静态 PIE、Broker-only 等受测条件下具备技术可行性；最终 Capsule 安全目标、生产后端和 ActorAssurance 尚未验收。实验 Hyper 接入是测试支架。请按各报告的日期和范围解读。
