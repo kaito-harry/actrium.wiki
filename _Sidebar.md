@@ -15,3 +15,7 @@
 - [[TEE、TCB 与执行绑定|Capsule-TEE-TCB.zh]]
 - [[路线重评条件|Capsule-Decision-Gates.zh]]
 - [[报告与证据|Capsule-Evidence.zh]]
+
+## Realm / 身份与发布
+
+- [[Publisher 到手机加入 Realm|Realm-Publisher-To-Membership.zh]]
