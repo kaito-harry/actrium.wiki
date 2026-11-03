@@ -64,4 +64,6 @@ Syd 对连接等受控操作施加规则，不承担应用层 RPC 消息转发�
 
 当前测试已观察部分规则的执行结果，但**尚未完成签名 ActorAssurance 的签发和验收**。策略哈希是可供核对的测量值，不会自动成为可验证的证明。可信证明和 TEE 的前提见 [[TEE 与 TCB|Capsule-TEE-TCB.zh]]。
 
+源码：[策略编译器](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/src/capsule/policy.rs)、[Broker 实验实现](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/src/capsule/runtime.rs)、[Workload 通信协议](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-framework/src/guest/capsule.rs)。这些链接固定实验提交，不表示已经进入生产主分支。
+
 来源：[[运行架构|Capsule-Architecture.zh]]、[[R04 同契约|Capsule-R04-Validation.zh]]、[[R05 OCI|Capsule-R05-Validation.zh]]、[Syd 配置格式](https://man.exherbo.org/syd.5.html)。

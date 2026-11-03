@@ -30,7 +30,7 @@ Workload 是业务程序；Capsule 在本方案中指它的受约束执行封装
 
 ## 当前主分支有 `capsule-engine` 吗？
 
-2026-11-03 本次复核上游 Actrium/actrium 的 `746df044` 时，`actr-hyper/Cargo.toml` 没有该 feature；这是所检查包和版本的结论。实验工作树中存在它，但实验 Hyper 接入不等于生产交付。主分支会变化，使用前需重新核对。
+2026-11-03 本次复核上游 Actrium/actrium 的 `746df044` 时，`actr-hyper/Cargo.toml` 没有该 feature；这是所检查包和版本的结论。[实验参考分支](https://github.com/kaito-harry/actrium/tree/harry/capsule-syd-reference)包含该 feature；实验 Hyper 接入不等于生产交付。主分支会变化，使用前需重新核对。
 
 ## ELF 和静态 PIE 是什么？
 

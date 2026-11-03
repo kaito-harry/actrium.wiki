@@ -51,4 +51,15 @@ flowchart LR
 
 同契约实验显式启用 OCI seccomp、`network=none` 和指定 Broker socket。宿主端 peer credentials 识别到 Gofer；测试核对 Gofer 进程归属和实例 nonce，不把 Gofer PID 直接当作 guest PID。业务逻辑通路图不描述每次读写的内部数据复制路径。gVisor 后端只是测试适配器，未完成生产集成。
 
+## 参考实现
+
+以下源码固定在实验快照 [`e539be7a6d64`](https://github.com/kaito-harry/actrium/commit/e539be7a6d642598bb39ae73eb07b2b9751bcfe2)：
+
+- [原生 Syd 启动、握手与 Broker 处理](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/src/capsule/runtime.rs)。
+- [声明校验与 Syd / OCI 策略编译](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/src/capsule/policy.rs)。
+- [Capsule Workload 通信协议](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-framework/src/guest/capsule.rs)。
+- [OCI 验证入口](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/tests/oci_validation/run.py)与 [R06 / R07 后续补测脚本](https://github.com/kaito-harry/actrium/tree/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/validation/capsule/20261102)。
+
+这些是测试支架和历史实验快照，不代表当前 upstream main 或生产后端已具备相同实现。查看 [[报告与证据|Capsule-Evidence.zh]] 了解代码与测试结果的对应范围。
+
 [[测试结论|Capsule-Assessment.zh]] · [[验收缺口|Capsule-Open-Items.zh]]

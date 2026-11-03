@@ -27,7 +27,14 @@ git clone https://github.com/kaito-harry/actrium.wiki.git
 
 [Site 的证据入口](https://actrium-capsule-guide-20261101.a0983765147.chatgpt.site/#sources) 提供 R04–R07 的结构化数据、测试脚本和证据包，访问受该 Site 的访问权限控制，可能与本 Wiki 不同。
 
-本机原实验工作树：`/Users/kaito/Project/Actrium/actrium-capsule-syd`；例如 `docs/architecture/native-capsule-syd.md` 和 `crates/actr-hyper/tests/oci_validation/`。这些是特定机器上的路径，不是本 Wiki 的持久依赖，也不是 actrium main 已含这些实现的证明。此前更完整的 OCI 证据包保存在工作机器下载目录；具体路径以该机器为准。
+实验源码已归档到私有 fork 的 [harry/capsule-syd-reference 参考分支](https://github.com/kaito-harry/actrium/tree/harry/capsule-syd-reference)。以下链接固定在提交 [`e539be7a6d64`](https://github.com/kaito-harry/actrium/commit/e539be7a6d642598bb39ae73eb07b2b9751bcfe2)，可与本次记录保持一致：
+
+- [实验方案与已实现范围](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/docs/architecture/native-capsule-syd.md)。
+- [Capsule 声明与 Syd 策略编译器](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/src/capsule/policy.rs)；[原生 Syd 与 Broker 实验实现](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/src/capsule/runtime.rs)；[Workload 通信协议](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-framework/src/guest/capsule.rs)。
+- [OCI 验证脚本](https://github.com/kaito-harry/actrium/tree/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/tests/oci_validation)；[gVisor 同契约测试](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/src/capsule/comparison_tests.rs)和[扩展测试](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/crates/actr-hyper/src/capsule/extended_tests.rs)。
+- [R06 / R07 补测源码快照](https://github.com/kaito-harry/actrium/tree/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/validation/capsule/20261102)及其 [SHA-256 来源清单](https://github.com/kaito-harry/actrium/blob/e539be7a6d642598bb39ae73eb07b2b9751bcfe2/validation/capsule/20261102/source-manifest.json)。
+
+这是历史实验参考分支，**不是上游 main 或生产交付**。源码快照不能单独证明各测试通过；请结合对应的报告和证据。R05 的 Wiki 证据包是精简版本，不包含运行时 / 镜像二进制及被最终结果替代的前序尝试；报告保留原始完整包的摘要。
 
 ## 规范基准与当前用语
 
