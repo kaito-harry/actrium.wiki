@@ -1,0 +1,79 @@
+{
+  "language": "zh-CN",
+  "validation_date": "2026-11-02",
+  "dependency_inventory_date": "2026-11-03",
+  "scope": "Existing validation evidence plus a read-only dependency inventory; not a new test run.",
+  "machine": {
+    "architecture": "x86_64",
+    "virtualization": "KVM",
+    "vcpus": 16,
+    "virtual_cpu_model": "QEMU Virtual CPU version 2.5+",
+    "memory_kib_at_inventory": 31809304,
+    "prior_report_memory": "approximately 32 GiB"
+  },
+  "os": {
+    "distribution": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-42-generic",
+    "landlock_abi": 8,
+    "mseal": true,
+    "cgroup": "v2"
+  },
+  "runtimes": {
+    "syd": "3.59.0",
+    "syd_oci": "3.59.0",
+    "syd_features": [
+      "force",
+      "oci",
+      "log"
+    ],
+    "gvisor": "release-20261026.0",
+    "gvisor_platform": "systrap",
+    "crun": "1.30.1"
+  },
+  "toolchain_from_test_snapshot": {
+    "rustc": "1.99.0",
+    "gcc": "15.2.0 (Ubuntu 15.2.0-16ubuntu1)",
+    "python": "3.14.4"
+  },
+  "runtime_libseccomp": {
+    "version": "2.6.1",
+    "source": "Independent validation library; confirmed in original report and runtime dependency resolution"
+  },
+  "system_packages_at_inventory": {
+    "libc6": "2.43-2ubuntu2.4",
+    "libgcc-s1": "16-20260322-1ubuntu1",
+    "libseccomp2": "2.6.0-2ubuntu5",
+    "libibverbs1": "61.0-2ubuntu3",
+    "ibverbs-providers": "61.0-2ubuntu3",
+    "libbpf1": "1:1.6.3-1ubuntu1",
+    "cryptsetup-bin": "2:2.8.4-1ubuntu4",
+    "dmsetup": "2:1.02.205-2ubuntu3",
+    "iproute2": "6.19.0-1ubuntu1.1",
+    "e2fsprogs": "1.47.2-3ubuntu4"
+  },
+  "downloaded_fixture_packages_from_test_logs": {
+    "ibverbs-utils": "61.0-2ubuntu3",
+    "umoci": "0.4.7+ds-4",
+    "busybox-static": "1:1.37.0-7ubuntu1"
+  },
+  "library_sha256_matches_original_verity_evidence": {
+    "glibc": "85e64f97e348786a8fb4d9f3d52fec289e2fb86bba20f0731dfe61990525e0f7",
+    "dynamic_loader": "bda779ea9e9ad234f60315477d7cfd0bdde861cd8ddd9df8cdaf62f18c4cec14"
+  },
+  "runtime_sha256_from_test_snapshot": {
+    "syd": "041bfce7475d98b12e48e43ae52759b7d461244d276672b2273cc2967ed2ca09",
+    "syd_oci": "332b833df64be38357299f8215010085c890ab22c86b4794c753dcf9bb005a64",
+    "crun": "e7b059390e27d0f283e1debbe89d9c5847870f3d8325f31ccd954533fdd6ea78"
+  },
+  "references": [
+    "ANHR_R04_REPORT.zh.md",
+    "ANHR_R05_REPORT.en.md",
+    "ANHR_R07_REPORT.zh.md",
+    "anhr-r07-evidence-20261102.zip"
+  ],
+  "limits": [
+    "Rootless OCI remains unaccepted.",
+    "No GPU/CVM hardware validation.",
+    "Package inventory alone does not establish a dependency was exercised by every test."
+  ]
+}

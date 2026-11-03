@@ -12,6 +12,11 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
 报告按当时版本原文归档，早期未测项可能在后续轮次已有补测；不要把不同轮次的检查计数直接相加。
 
+## 环境快照补充
+
+测试主体日期为 2026-11-02；系统依赖包版本于 2026-11-03 只读补录，并未据此重跑测试。Syd 实际使用独立的 libseccomp 2.6.1，系统包版本 2.6.0-2ubuntu5 不应混为一谈。完整机器、依赖和运行时哈希清单位于 Wiki Git 仓库 `evidence/validation-environment-20261103.json`。
+
+
 ## 原始数据与代码
 
 R04–R07 原始证据包也随本 Wiki 的独立 Git 仓库保存于 `evidence/`，文件校验值见 `evidence/SHA256SUMS`。这些是历史测试材料，包含脚本、日志和环境相关路径；通过克隆 Wiki 仓库可取得文件：

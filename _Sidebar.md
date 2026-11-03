@@ -9,4 +9,8 @@
 - [[实验结论与选型|Capsule-Assessment.zh]]
 - [[验收缺口与后续工作|Capsule-Open-Items.zh]]
 - [[常见问题|Capsule-FAQ.zh]]
+- [[声明与 Broker 授权|Capsule-Policy-Broker.zh]]
+- [[控制方崩溃与独立收口|Capsule-Independent-Closure.zh]]
+- [[TEE、TCB 与执行绑定|Capsule-TEE-TCB.zh]]
+- [[路线重评条件|Capsule-Decision-Gates.zh]]
 - [[报告与证据|Capsule-Evidence.zh]]
