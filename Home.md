@@ -2,6 +2,8 @@
 
 Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
+[在线文档目录（GitHub Pages）](https://kaito-harry.github.io/actrium/)
+
 这里集中整理 Actrium 技术方案与验证记录。当前收录的专题：
 
 ## Capsule / 容器运行
