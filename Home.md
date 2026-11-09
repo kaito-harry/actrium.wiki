@@ -33,3 +33,11 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
   - [[7. 信令、连接恢复与应用 Ready|Service-Host-Network-Readiness.zh]]
 
 **Capsule 当前状态：** Syd 在单任务、静态 PIE、Broker-only 等受测条件下具备技术可行性；最终 Capsule 安全目标、生产后端和 ActorAssurance 尚未验收。实验 Hyper 接入是测试支架。请按各报告的日期和范围解读。
+
+## Actrium V1 / Realm 启动流程
+
+从收到邀请到启动程序并完成首次 RPC，涵盖域名与角色、整体架构、交互时序，以及客户端和服务端的操作步骤。
+
+将 [HTML 源文件](https://raw.githubusercontent.com/wiki/kaito-harry/actrium/assets/realm-launch-flow.zh.html)另存为 `realm-launch-flow.zh.html`，即可用浏览器离线打开。
+
+[![Actrium V1 Realm 启动流程预览](https://raw.githubusercontent.com/wiki/kaito-harry/actrium/assets/realm-launch-flow.zh.png)](https://raw.githubusercontent.com/wiki/kaito-harry/actrium/assets/realm-launch-flow.zh.png)
