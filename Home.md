@@ -38,6 +38,8 @@ Language: Simplified Chinese (zh-CN). Last reviewed: 2026-11-03.
 
 从收到邀请到启动程序并完成首次 RPC，涵盖域名与角色、整体架构、交互时序，以及客户端和服务端的操作步骤。
 
+[在线查看完整网页](https://kaito-harry.github.io/actrium/realm-launch-flow/)
+
 将 [HTML 源文件](https://raw.githubusercontent.com/wiki/kaito-harry/actrium/assets/realm-launch-flow.zh.html)另存为 `realm-launch-flow.zh.html`，即可用浏览器离线打开。
 
 [![Actrium V1 Realm 启动流程预览](https://raw.githubusercontent.com/wiki/kaito-harry/actrium/assets/realm-launch-flow.zh.png)](https://raw.githubusercontent.com/wiki/kaito-harry/actrium/assets/realm-launch-flow.zh.png)
